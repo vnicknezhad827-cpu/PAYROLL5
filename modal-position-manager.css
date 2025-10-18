@@ -1,0 +1,6 @@
+/* ModalPositionManager core styles (lightweight) */
+.mpm-backdrop{position:fixed; inset:0; background:rgba(0,0,0,.3); padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px) 16px; display:flex; align-items:center; justify-content:center;}
+.mpm-open{box-shadow:0 20px 60px rgba(2,8,23,.35); border-radius:18px; background:#fff; overflow:hidden;}
+.mpm-full{border-radius:0;}
+@media (max-width:640px){ .mpm-backdrop{padding:0} }
+/* RTL-friendly: no text-direction enforced here */

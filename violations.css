@@ -1,0 +1,885 @@
+/* violations.css */
+
+.cell-with-badge { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.viol-badge { cursor: pointer; font-size: 14px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #FF6B6B; color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.15); transition: transform .15s ease, box-shadow .15s ease; }
+.viol-badge:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+/* Tracking Center Layout */
+#tab-tracking { direction: rtl; }
+#tab-tracking .filter-container { display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 12px; }
+#tab-tracking .filter-title-group { display: flex; align-items: flex-end; }
+#tab-tracking .filter-title-group { gap: 8px; }
+#tab-tracking .filter-title-group h3 { margin: 0; font-size: 18px; color: #0f172a; text-align: right; }
+#tab-tracking .filter-controls-group { display: flex; flex-wrap: nowrap; gap: 8px; align-items: end; overflow-x: auto; padding-bottom: 6px; }
+#tab-tracking .filter-controls-group::-webkit-scrollbar { height: 6px; }
+#tab-tracking .filter-controls-group::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+#tab-tracking .filter-group { display: grid; gap: 4px; min-width: 140px; }
+#tab-tracking .filter-group.wide { flex: 0 0 200px; min-width: 180px; }
+#tab-tracking .filter-group label { font-size: 12px; color: #475569; }
+#tab-tracking .filter-group select, #tab-tracking .filter-group input { height: 32px; border-radius: 8px; border: 1px solid #e5e7eb; padding: 0 8px; background: #fff; color: #0f172a; }
+#tab-tracking #resetTicketFilters { height: 32px; border-radius: 8px; border: 1px solid #e5e7eb; background: #f1f5f9; color: #0f172a; cursor: pointer; }
+#tab-tracking #resetTicketFilters:hover { background: #e2e8f0; }
+#tab-tracking .tracking-stats { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 10px 0; }
+#tab-tracking .stats-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-chip { padding: 6px 10px; border-radius: 999px; font-size: 12px; background: #eef2ff; color: #1f2937; border: 1px solid #c7d2fe; }
+.stat-chip.status-open { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.stat-chip.status-closed { background: #ecfeff; border-color: #a5f3fc; color: #134e4a; }
+.stat-chip.status-in_progress { background: #f0fdf4; border-color: #bbf7d0; color: #14532d; }
+/* New lifecycle statuses */
+.stat-chip.status-referred { background: #fefce8; border-color: #fde68a; color: #92400e; }
+.stat-chip.status-re_referred { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.stat-chip.status-result_recorded { background: #eef2ff; border-color: #c7d2fe; color: #3730a3; }
+.stat-chip.status-approved { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.stat-chip.status-rejected { background: #fef2f2; border-color: #fecaca; color: #7f1d1d; }
+.stat-chip.status-resolved { background: #f0f9ff; border-color: #bae6fd; color: #0c4a6e; }
+/* Added */
+.stat-chip.status-assigned { background: #f0f9ff; border-color: #93c5fd; color: #0c4a6e; }
+.stat-chip.status-reopened { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.stat-chip.severity-low { background: rgba(34,197,94,0.10); border-color: rgba(34,197,94,0.35); color: #065f46; }
+.stat-chip.severity-medium { background: rgba(245,158,11,0.10); border-color: rgba(245,158,11,0.35); color: #9a3412; }
+
+.tracking-list { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.person-card { border: 1px solid #e5e7eb; border-radius: 16px; background: rgba(255,255,255,0.28); backdrop-filter: blur(16px) saturate(1.2); box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18); overflow: hidden; transition: transform .12s ease, box-shadow .12s ease; }
+.person-card:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(29, 78, 216, 0.22); }
+.person-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: linear-gradient(90deg, rgba(37,99,235,0.16), rgba(99,102,241,0.08)); border-bottom: 1px solid #e5e7eb; cursor: pointer; }
+.person-header-title { font-size: 16px; font-weight: 700; color: #0f172a; }
+.person-name { font-size: 16px; font-weight: 700; color: #0f172a; }
+.violation-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-inline-start: 10px; }
+.violation-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid #cbd5e1; background: #eef2ff; color: #1f2937; cursor: pointer; }
+.violation-chip:hover { background: #e0e7ff; }
+.violation-chip.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+/* Added per-status styles for chips */
+.violation-chip.status-assigned { background: #eef2ff; border-color: #bfdbfe; color: #1e40af; }
+.violation-chip.status-reopened { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+.person-details { padding: 10px 14px; display: grid; gap: 10px; }
+.violation-detail { display: none; border-top: 1px dashed rgba(203,213,225,0.6); padding-top: 10px; }
+.violation-detail.show { display: grid; gap: 10px; }
+.ticket-card { border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.08); overflow: hidden; transition: transform .12s ease, box-shadow .12s ease; }
+.ticket-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+.ticket-card .ticket-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; background: linear-gradient(90deg, rgba(37,99,235,0.16), rgba(99,102,241,0.08)); border-bottom: 1px solid #e5e7eb; cursor: pointer; }
+.ticket-card .ticket-id { font-weight: 600; color: #64748b; font-size: 12px; }
+.ticket-card .ticket-title { font-size: 14px; color: #0f172a; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ticket-card .ticket-body { padding: 10px 14px; display: grid; gap: 10px; }
+.ticket-card .ticket-meta { display: flex; gap: 10px; font-size: 12px; color: #475569; }
+.ticket-card .ticket-tags { display: flex; gap: 6px; }
+.ticket-card .ticket-values { display: flex; flex-wrap: wrap; gap: 6px; }
+.ticket-card .tag { font-size: 11px; padding: 4px 8px; border-radius: 6px; border: 1px solid #e5e7eb; background: #f9fafb; color: #334155; }
+.ticket-card .tag.status { background: #fff7ed; color: #9a3412; border-color: #fed7aa; }
+.ticket-card .tag.severity { background: #f1f5f9; color: #0f172a; border-color: #cbd5e1; }
+.ticket-card .tag.assignee { background: #eef2ff; color: #1f2937; border-color: #c7d2fe; }
+.ticket-card .ticket-actions { padding: 10px 14px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-right { display: flex; align-items: center; }
+.ticket-card .action-label { font-size: 12px; color: #475569; }
+.ticket-card .action-select { height: 30px; border-radius: 8px; border: 1px solid #cbd5e1; padding: 0 8px; background: #fff; color: #0f172a; }
+.ticket-card .btn { font-size: 12px; padding: 6px 12px; border-radius: 8px; background: #2563eb; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn:hover { background: #1d4ed8; }
+
+.ticket-card .btn-secondary { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #64748b; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn-secondary:hover { background: #475569; }
+.ticket-card .btn-secondary.active { background: #0ea5e9; }
+
+.ticket-card.severity-critical { border-color: #ef4444; }
+.ticket-card.severity-high { border-color: #f59e0b; }
+.ticket-card.severity-medium { border-color: #facc15; }
+.ticket-card.severity-low { border-color: #22c55e; }
+
+.pulse { animation: pulse-viol 1.2s ease-in-out 2; }
+@keyframes pulse-viol { 0%{ box-shadow: 0 0 0 0 rgba(37,99,235,0.3);} 70%{ box-shadow: 0 0 0 16px rgba(37,99,235,0);} 100%{ box-shadow: 0 0 0 0 rgba(37,99,235,0);} }
+
+/* Grouping UI */
+.group-section { border: 1px dashed #e5e7eb; border-radius: 12px; padding: 10px; background: #fafafa; }
+.group-header { display: flex; align-items: center; justify-content: space-between; padding: 6px 4px; margin-bottom: 8px; }
+.group-header h4 { margin: 0; font-size: 14px; color: #0f172a; }
+.group-header .group-count { font-size: 12px; color: #475569; }
+.group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+
+/* Empty state */
+#tab-tracking .empty { padding: 16px; border-radius: 12px; background: #f8fafc; color: #334155; border: 1px solid #e5e7eb; }
+
+/* Unclosed badge */
+.unclosed-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 12px; background: #ef4444; color: #fff; box-shadow: 0 4px 10px rgba(239,68,68,0.3); }
+
+/* Stats legend glass style */
+.stats-legend { margin-top: 6px; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,0.25); backdrop-filter: blur(16px) saturate(1.1); border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 10px 18px rgba(2, 132, 199, 0.12); display: flex; gap: 12px; align-items: center; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #0f172a; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.legend-dot.open { background: #f97316; }
+.legend-dot.low { background: #22c55e; }
+.legend-dot.medium { background: #f59e0b; }
+
+/* Modern Glassy Blue Style for Tickets */
+.ticket-card { background: rgba(255,255,255,0.34); backdrop-filter: blur(16px) saturate(1.2); border: 1px solid rgba(255,255,255,0.75); box-shadow: 0 12px 26px rgba(29, 78, 216, 0.22); }
+.ticket-card .ticket-title { color: #0f172a; }
+.ticket-name { font-size: 16px; font-weight: 700; color: #0f172a; }
+.ticket-type { font-size: 14px; font-weight: 600; color: #1e3a8a; }
+.ticket-summary { padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ticket-summary-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ticket-summary-right { display: flex; align-items: center; gap: 8px; }
+.btn-link { background: transparent; color: #2563eb; border: none; cursor: pointer; padding: 0 4px; text-decoration: underline; }
+.btn-link:hover { color: #1d4ed8; text-decoration: none; }
+.ticket-details { padding: 10px 14px; display: grid; gap: 10px; border-top: 1px dashed rgba(203,213,225,0.6); }
+.ticket-timeline { padding: 8px 14px; border-top: 1px dashed rgba(203,213,225,0.6); display: none; }
+.ticket-timeline.show { display: block; }
+.timeline-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #334155; }
+.timeline-time { color: #64748b; }
+.timeline-type { padding: 2px 6px; border-radius: 999px; background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+#tab-tracking .violations-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+  align-items:start;
+}
+#tab-tracking .violation-chip{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:12px 14px;
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.20);
+  background:rgba(255,255,255,0.10);
+  color:#0f172a;
+  cursor:pointer;
+  box-shadow:0 2px 12px rgba(0,0,0,0.12);
+  transition:transform .14s ease, box-shadow .14s ease, filter .14s ease;
+  white-space:nowrap;
+}
+#tab-tracking .violation-chip .chip-type{font-weight:600; white-space:nowrap;}
+#tab-tracking .violation-chip .chip-status{font-size:.88rem; opacity:.9; white-space:nowrap;}
+#tab-tracking .violation-chip:hover{transform:translateY(-1.5px); box-shadow:0 8px 18px rgba(0,0,0,0.18); filter:saturate(1.06)}
+#tab-tracking .violation-chip:active{transform:translateY(0); filter:none}
+
+/* شیشه‌ای و بلوری نرم */
+#tab-tracking .violation-chip.glass{
+  backdrop-filter: blur(12px) saturate(1.10);
+  -webkit-backdrop-filter: blur(12px) saturate(1.10);
+  background: linear-gradient(180deg, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.25) 100%);
+  border: 1px solid rgba(255,255,255,0.35);
+}
+#tab-tracking .violation-chip.glass.active{animation:pulse-chip .9s ease}
+@keyframes pulse-chip{0%{transform:scale(.98)}50%{transform:scale(1.015)}100%{transform:scale(1)}}
+
+/* رنگ‌های پاستلی وضعیت‌ها با فونت هماهنگ */
+#tab-tracking .violation-chip.glass.status-open{
+  background: rgba(255, 228, 230, 0.55);
+  border-color: rgba(244, 114, 114, 0.45);
+  color: #b91c1c;
+}
+#tab-tracking .violation-chip.glass.status-referred,
+#tab-tracking .violation-chip.glass.status-re_referred,
+#tab-tracking .violation-chip.glass.status-assigned{
+  background: rgba(255, 233, 200, 0.55);
+  border-color: rgba(251, 146, 60, 0.45);
+  color: #b45309;
+}
+#tab-tracking .violation-chip.glass.status-in_progress,
+#tab-tracking .violation-chip.glass.status-result_recorded{
+  background: rgba(255, 239, 206, 0.55);
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #92400e;
+}
+#tab-tracking .violation-chip.glass.status-approved,
+#tab-tracking .violation-chip.glass.status-resolved,
+#tab-tracking .violation-chip.glass.status-closed{
+  background: rgba(187, 247, 208, 0.55);
+  border-color: rgba(134, 239, 172, 0.45);
+  color: #065f46;
+}
+
+/* شدت‌ها فقط لبه را تغییر دهند تا هماهنگ بماند */
+#tab-tracking .violation-chip.glass.severity-high{border-color: rgba(234,88,12,.55)}
+#tab-tracking .violation-chip.glass.severity-critical{border-color: rgba(220,38,38,.55)}
+
+/* کارت‌ها */
+.person-card{
+  background: rgba(255,255,255,.18);
+  border: 1px solid rgba(255,255,255,.35);
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+  border-radius: 18px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 6px 26px rgba(2,8,23,.08);
+}
+.person-header{
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 8px 6px 10px; margin-bottom: 8px;
+}
+.person-header-title{font-weight:700; font-size:.95rem; color:#0f172a}
+.person-actions .btn{border-radius:10px}
+
+/* بخش آمار */
+#tracking-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px; margin-bottom: 10px}
+#tracking-stats .stat-chip{
+  padding:8px 10px; border-radius:10px; font-weight:600; box-shadow:0 2px 10px rgba(0,0,0,.06);
+  background: rgba(255,255,255,.30); border:1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px)
+}
+#tracking-stats .stat-chip.status-open{color:#b91c1c}
+#tracking-stats .stat-chip.status-referred,#tracking-stats .stat-chip.status-re_referred,#tracking-stats .stat-chip.status-assigned{color:#b45309}
+#tracking-stats .stat-chip.status-in_progress,#tracking-stats .stat-chip.status-result_recorded{color:#92400e}
+#tracking-stats .stat-chip.status-approved,#tracking-stats .stat-chip.status-resolved,#tracking-stats .stat-chip.status-closed{color:#065f46}
+
+/* مدال تخطی با عرض بیشتر و افکت‌های نرم */
+.modal-backdrop{
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background: rgba(2,8,23,0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity:0; pointer-events:none; transition:opacity .18s ease;
+}
+.modal-backdrop.is-open{opacity:1; pointer-events:auto}
+/* Treat inline display:block as open (legacy modals) */
+.modal-backdrop[style*="display: block"]{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  opacity:1 !important;
+  pointer-events:auto !important;
+}
+.violation-modal-content{
+  width: min(96vw, 1200px);
+  max-height: 86vh;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.50) 100%);
+  border: 1px solid rgba(255,255,255,0.45);
+  box-shadow: 0 20px 60px rgba(2,8,23,0.35);
+  transform: scale(.992); /* حذف translateY برای قرارگیری دقیقاً وسط */
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.modal-backdrop.is-open .violation-modal-content{transform: scale(1);} /* حذف translateY */
+.violation-modal-body{overflow:auto; max-height: 72vh; padding: 16px}
+.modal-header{display:flex; align-items:center; justify-content:flex-start; gap:8px; padding: 14px 16px 8px}
+.modal-header h3{flex:0 0 auto; font-size:1.06rem; font-weight:800; color:#0f172a; margin:0}
+.modal-close-btn-top-left{
+  margin-right: 6px;
+  margin-left: auto;
+  order: 2;
+  align-self: flex-start;
+  transform: translateY(-2px);
+  width: 38px; height: 38px; border-radius: 12px; font-size: 22px;
+  color:#0f172a; background: rgba(255,255,255,.65); border:1px solid rgba(2,8,23,.12);
+  box-shadow: 0 3px 12px rgba(2,8,23,.12);
+}
+.modal-close-btn-top-left:hover{filter: saturate(1.05)}
+
+/* تگ‌ها و تایم‌لاین داخل مدال */
+.ticket-values .tag{background:rgba(255,255,255,.45); border:1px solid rgba(2,8,23,.08); border-radius:10px; padding:6px 8px; margin-inline-end:6px}
+.timeline-header{font-weight:800; margin:8px 0 6px}
+.timeline-item{display:grid; grid-template-columns: 1.2fr .8fr .6fr 2fr; gap:6px; padding:6px 8px; border-radius:10px; background:rgba(255,255,255,.35); border:1px solid rgba(2,8,23,.08)}
+.timeline-type{font-weight:700}
+
+/* نشان نقش‌محور بالای بخش فیلتر */
+#tab-tracking .filter-title-group{display:flex; align-items:center; gap:8px}
+#roleReferredBadge.unclosed-badge{background:#ef4444; color:white; border: none}
+
+#violationModal.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+#violationModal .modal-content.violation-modal-content {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  max-width: 1400px !important;
+  width: 98% !important;
+  max-height: 88vh; /* محدودیت ارتفاع برای اسکرول داخلی */
+  display: flex;
+  flex-direction: column;
+  animation: modal-appear 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#violationModal .modal-header {
+  display: flex;
+  align-items: center; /* هم‌راستا کردن آیکون با عنوان */
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.15), rgba(99,102,241,0.18));
+  border-bottom: 1px solid rgba(226,232,240,0.9);
+}
+#violationModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: #0f172a;
+}
+@keyframes modal-appear {
+  from { opacity: 0; transform: scale(0.995); filter: saturate(0.98); }
+  to   { opacity: 1; transform: scale(1); filter: none; }
+}
+#violationModal .modal-close-btn-top-left {
+  position: static; /* استفاده از فلکس هم‌راستایی */
+  transform: translateY(-4px); /* بالا بردن آیکون بیشتر */
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+#violationModal .modal-body.violation-modal-body {
+  padding: 8px 16px 16px 16px;
+  overflow-y: auto; /* اسکرول داخلی */
+  flex: 1 1 auto; /* رشد/کوچک‌شدن داخل کانتینر فلکس */
+  min-height: 0; /* برای اجازه دادن به اسکرول داخل فلکس */
+}
+#violationModal .ticket-values {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px; /* کاهش فاصله برای تک‌خطی ماندن */
+  align-items: center; /* هم‌راستا کردن عمودی تگ‌ها */
+  padding: 12px 16px; /* کمی کاهش padding عمودی */
+}
+#violationModal .ticket-values .tag {
+  background: #f5f6f8;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.92em; /* کمی کوچک‌تر برای تک‌خطی */
+  white-space: nowrap;
+}
+#violationModal .ticket-actions {
+  display: flex;
+  gap: 16px; /* کاهش فاصله بخش‌ها */
+  margin-top: 10px;
+}
+#violationModal .ticket-actions-left {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 6px 10px;
+  align-items: center;
+}
+#violationModal .action-label { color: #555; font-size: 0.92em; }
+#violationModal .action-select { padding: 6px 8px; }
+#violationModal .btn-secondary { padding: 6px 10px; }
+#violationModal .timeline-header {
+  font-weight: 600;
+  margin: 12px 0 6px 0;
+}
+#violationModal .ticket-timeline {
+  display: block; /* نمایش جدول تاریخچه */
+}
+#violationModal.is-open { opacity: 1; }
+
+#violationModal .modal-close-btn-top-left {
+  position: static;
+  transform: translateY(-2px);
+}
+
+#violationModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+#violationModal .violation-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#violationModal .ticket-values {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f2f5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#violationModal .ticket-values .tag {
+  font-size: 0.85em;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#violationModal .ticket-values .tag b {
+  color: #333;
+  font-weight: 600;
+}
+
+#violationModal .ticket-actions {
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 20px 0;
+}
+
+#violationModal .ticket-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#violationModal .action-label {
+  font-weight: 600;
+  color: #444;
+}
+
+#violationModal .action-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  min-width: 150px;
+}
+
+#violationModal .action-help {
+  font-size: 0.9em;
+  color: #777;
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#violationModal .ticket-instructions,
+#violationModal .ticket-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#violationModal .btn-secondary {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#violationModal .btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#violationModal .btn-secondary.active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  filter: brightness(1.05);
+}
+
+#violationModal .ticket-instructions label,
+#violationModal .ticket-results label {
+  font-weight: 600;
+  font-size: 1.1em;
+  color: #333;
+}
+
+#violationModal textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fdfdfd;
+  font-family: inherit;
+  font-size: 1em;
+  resize: vertical;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+
+#violationModal .ticket-timeline {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #e9e9e9;
+  display: block;
+}
+
+#violationModal .timeline-header {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #667eea;
+}
+
+#violationModal .timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 5px 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#violationModal .timeline-item:last-child {
+  border-bottom: none;
+}
+
+#violationModal .timeline-type {
+  font-weight: 600;
+  color: #764ba2;
+}
+
+#violationModal .timeline-time {
+  font-size: 0.9em;
+  color: #888;
+}
+#violationModal .btn-secondary {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#violationModal .btn-secondary:hover {
+  filter: brightness(1.1);
+}
+@media (max-width: 768px) {
+  /* مرکز نمایش مدال تخطی در موبایل */
+  #violationModal.modal-backdrop {
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #violationModal.is-open .violation-modal-content {
+    width: 98% !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    max-height: 90vh !important;
+    border-radius: 20px !important;
+    transform: scale(1) !important;
+    margin: 0 !important;
+  }
+}
+.ticket-card .ticket-actions { padding: 10px 14px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-right { display: flex; align-items: center; }
+.ticket-card .action-label { font-size: 12px; color: #475569; }
+.ticket-card .action-select { height: 30px; border-radius: 8px; border: 1px solid #cbd5e1; padding: 0 8px; background: #fff; color: #0f172a; }
+.ticket-card .btn { font-size: 12px; padding: 6px 12px; border-radius: 8px; background: #2563eb; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn:hover { background: #1d4ed8; }
+
+.ticket-card .btn-secondary { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #64748b; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn-secondary:hover { background: #475569; }
+.ticket-card .btn-secondary.active { background: #0ea5e9; }
+
+.ticket-card.severity-critical { border-color: #ef4444; }
+.ticket-card.severity-high { border-color: #f59e0b; }
+.ticket-card.severity-medium { border-color: #facc15; }
+.ticket-card.severity-low { border-color: #22c55e; }
+
+.pulse { animation: pulse-viol 1.2s ease-in-out 2; }
+@keyframes pulse-viol { 0%{ box-shadow: 0 0 0 0 rgba(37,99,235,0.3);} 70%{ box-shadow: 0 0 0 16px rgba(37,99,235,0);} 100%{ box-shadow: 0 0 0 0 rgba(37,99,235,0);} }
+
+/* Final overrides to ensure correct modal behavior */
+#violationModal.modal-backdrop {
+  display: none !important; /* پنهان پیش‌فرض */
+  align-items: center;
+  justify-content: center;
+}
+#violationModal.is-open {
+  display: flex !important; /* نمایش هنگام باز شدن */
+}
+#violationModal .violation-modal-content {
+  max-height: 86vh !important; /* محدودسازی ارتفاع برای اسکرول داخلی */
+  display: flex !important;
+  flex-direction: column !important;
+}
+#violationModal .modal-body.violation-modal-body {
+  overflow-y: auto !important; /* اسکرول داخلی مطمئن */
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+}
+#violationModal .modal-close-btn-top-left {
+  transform: translateY(-8px) !important; /* بالاتر بردن بیشتر آیکون بستن */
+}
+#violationModal .modal-header {
+  display: flex;
+  align-items: center; /* هم‌راستا کردن آیکون با عنوان */
+  justify-content: space-between;
+  padding: 12px 16px 8px 16px; /* کمی فضای بالا کمتر برای نزدیک‌تر شدن آیکون */
+  border-bottom: 1px solid #eee;
+}
+#violationModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+#violationModal .modal-close-btn-top-left {
+  position: static; /* استفاده از فلکس هم‌راستایی */
+  transform: translateY(-4px); /* بالا بردن آیکون بیشتر */
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+}
+#violationModal .modal-body.violation-modal-body {
+  padding: 8px 16px 16px 16px;
+  overflow-y: auto; /* اسکرول داخلی */
+  flex: 1 1 auto; /* رشد/کوچک‌شدن داخل کانتینر فلکس */
+  min-height: 0; /* برای اجازه دادن به اسکرول داخل فلکس */
+}
+#violationModal .ticket-values {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px; /* کاهش فاصله برای تک‌خطی ماندن */
+  align-items: center; /* هم‌راستا کردن عمودی تگ‌ها */
+  padding: 12px 16px; /* کمی کاهش padding عمودی */
+}
+#violationModal .ticket-values .tag {
+  background: #f5f6f8;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.92em; /* کمی کوچک‌تر برای تک‌خطی */
+  white-space: nowrap;
+}
+#violationModal .ticket-actions {
+  display: flex;
+  gap: 16px; /* کاهش فاصله بخش‌ها */
+  margin-top: 10px;
+}
+#violationModal .ticket-actions-left {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 6px 10px;
+  align-items: center;
+}
+#violationModal .action-label { color: #555; font-size: 0.92em; }
+#violationModal .action-select { padding: 6px 8px; }
+#violationModal .btn-secondary { padding: 6px 10px; }
+#violationModal .timeline-header {
+  font-weight: 600;
+  margin: 12px 0 6px 0;
+}
+#violationModal .ticket-timeline {
+  display: block; /* نمایش جدول تاریخچه */
+}
+#violationModal.is-open { opacity: 1; }
+
+#violationModal .modal-close-btn-top-left {
+  position: static;
+  transform: translateY(-2px);
+}
+
+#violationModal .modal-header h3 {
+  margin: 0;
+  font-size: 1.3em;
+  font-weight: 600;
+}
+
+#violationModal .violation-modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#violationModal .ticket-values {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f2f5;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#violationModal .ticket-values .tag {
+  font-size: 0.85em;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#violationModal .ticket-values .tag b {
+  color: #333;
+  font-weight: 600;
+}
+
+#violationModal .ticket-actions {
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 20px 0;
+}
+
+#violationModal .ticket-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#violationModal .action-label {
+  font-weight: 600;
+  color: #444;
+}
+
+#violationModal .action-select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
+  min-width: 150px;
+}
+
+#violationModal .action-help {
+  font-size: 0.9em;
+  color: #777;
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+#violationModal .ticket-instructions,
+#violationModal .ticket-results {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+#violationModal .btn-secondary {
+  align-self: flex-start;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#violationModal .btn-secondary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+#violationModal .btn-secondary.active {
+  transform: translateY(0);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  filter: brightness(1.05);
+}
+
+#violationModal .ticket-instructions label,
+#violationModal .ticket-results label {
+  font-weight: 600;
+  font-size: 1.1em;
+  color: #333;
+}
+
+#violationModal textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  background: #fdfdfd;
+  font-family: inherit;
+  font-size: 1em;
+  resize: vertical;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+}
+
+#violationModal .ticket-timeline {
+  margin-top: 20px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 10px;
+  border: 1px solid #e9e9e9;
+  display: block;
+}
+
+#violationModal .timeline-header {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #667eea;
+}
+
+#violationModal .timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 5px 15px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#violationModal .timeline-item:last-child {
+  border-bottom: none;
+}
+
+#violationModal .timeline-type {
+  font-weight: 600;
+  color: #764ba2;
+}
+
+#violationModal .timeline-time {
+  font-size: 0.9em;
+  color: #888;
+}
+#violationModal .btn-secondary {
+  background: #4f46e5;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#violationModal .btn-secondary:hover {
+  filter: brightness(1.1);
+}
+/* removed conflicting mobile slide-up for violation modal */
+.ticket-card .ticket-actions { padding: 10px 14px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ticket-card .ticket-actions-right { display: flex; align-items: center; }
+.ticket-card .action-label { font-size: 12px; color: #475569; }
+.ticket-card .action-select { height: 30px; border-radius: 8px; border: 1px solid #cbd5e1; padding: 0 8px; background: #fff; color: #0f172a; }
+.ticket-card .btn { font-size: 12px; padding: 6px 12px; border-radius: 8px; background: #2563eb; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn:hover { background: #1d4ed8; }
+
+.ticket-card .btn-secondary { font-size: 12px; padding: 6px 10px; border-radius: 8px; background: #64748b; color: #fff; border: none; cursor: pointer; }
+.ticket-card .btn-secondary:hover { background: #475569; }
+.ticket-card .btn-secondary.active { background: #0ea5e9; }
+
+.ticket-card.severity-critical { border-color: #ef4444; }
+.ticket-card.severity-high { border-color: #f59e0b; }
+.ticket-card.severity-medium { border-color: #facc15; }
+.ticket-card.severity-low { border-color: #22c55e; }
+
+.pulse { animation: pulse-viol 1.2s ease-in-out 2; }
+@keyframes pulse-viol { 0%{ box-shadow: 0 0 0 0 rgba(37,99,235,0.3);} 70%{ box-shadow: 0 0 0 16px rgba(37,99,235,0);} 100%{ box-shadow: 0 0 0 0 rgba(37,99,235,0);} }
+
+/* تمرکز مدال تخطی در موبایل و جلوگیری از override فایل style.css */
+@media (max-width: 768px) {
+  #violationModal.modal-backdrop {
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #violationModal.is-open .violation-modal-content {
+    width: 98% !important;
+    max-width: 1200px !important;
+    height: auto !important;
+    max-height: 90vh !important;
+    border-radius: 20px !important;
+    transform: scale(1) !important;
+    margin: 0 !important;
+  }
+}
